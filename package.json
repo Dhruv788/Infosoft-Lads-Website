@@ -1,0 +1,25 @@
+{
+  "name": "infosoft-lads-website",
+  "version": "1.0.0",
+  "description": "Professional landing page for Infosoft Lads IT company",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "dev": "live-server",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "website",
+    "landing-page",
+    "business",
+    "it-services",
+    "react",
+    "frontend"
+  ],
+  "author": "Infosoft Lads",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0",
+    "live-server": "^1.2.2"
+  }
+}

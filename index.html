@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infosoft Lads - Professional IT Solutions</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* Grid container for the entire page */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas:
+                "header"
+                "main"
+                "footer";
+            min-height: 100vh;
+        }
+
+        /* Header styles */
+        .header {
+            grid-area: header;
+            background-color: #2c3e50;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            background-color: #34495e;
+            color: #3498db;
+        }
+        
+        /* Mobile Navigation Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1000;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        #hamburger-checkbox {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: #2c3e50;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                transition: all 0.3s ease;
+                padding-top: 2rem;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links a {
+                width: 80%;
+                margin: 0.8rem 0;
+                padding: 0.8rem;
+                text-align: center;
+                border-radius: 6px;
+                background-color: rgba(52, 73, 94, 0.3);
+            }
+            
+            .nav-links a:hover {
+                background-color: #34495e;
+            }
+        }
+
+        /* Main content styles */
+        .main {
+            grid-area: main;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Page sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Projects section */
+        .projects {
+            margin: 2rem 0;
+        }
+
+        .projects h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-card h3 {
+            padding: 1rem;
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        .project-card p {
+            padding: 0 1rem 1rem;
+            color: #555;
+            margin: 0;
+        }
+
+        /* About section */
+        .about {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .about h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .about p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Contact section */
+        .contact {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .contact h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .contact-item h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        /* Footer styles */
+        .footer {
+            grid-area: footer;
+            background-color: #2c3e50;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #3498db;
+        }
+
+        .social-media {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #34495e;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .social-icon:hover {
+            background-color: #3498db;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #34495e;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            /* Tablet styles */
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .contact-info {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            /* Mobile styles */
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.8rem;
+            }
+            
+            .hero {
+                padding: 2.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+            
+            .main {
+                padding: 1rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .project-card img {
+                height: 200px;
+            }
+            
+            .about,
+            .contact {
+                padding: 1.5rem;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-media {
+                justify-content: center;
+            }
+            
+            .projects h2,
+            .about h2,
+            .contact h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            /* Small mobile styles */
+            .header {
+                padding: 0.8rem 1rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .hero {
+                padding: 2rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            .nav-links a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .main {
+                padding: 0.8rem;
+            }
+            
+            .about,
+            .contact {
+                padding: 1.2rem;
+            }
+            
+            .project-card h3 {
+                font-size: 1.2rem;
+                padding: 0.8rem;
+            }
+            
+            .project-card p {
+                font-size: 0.9rem;
+                padding: 0 0.8rem 0.8rem;
+            }
+            
+            .contact-form input,
+            .contact-form textarea {
+                padding: 0.6rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.2rem;
+            }
+        }
+        
+        /* Large desktop screens */
+        @media (min-width: 1200px) {
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            }
+            
+            .main {
+                max-width: 1400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Navigation -->
+        <header class="header">
+            <nav class="navbar">
+                <a href="#" class="logo" onclick="showSection('home')">Infosoft Lads</a>
+                <input type="checkbox" id="hamburger-checkbox">
+                <label for="hamburger-checkbox" class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+                <div class="nav-links" id="navLinks">
+                    <a onclick="showSection('home'); closeMobileMenu()">Home</a>
+                    <a onclick="showSection('services'); closeMobileMenu()">Our Services</a>
+                    <a onclick="showSection('clients'); closeMobileMenu()">Our Clients</a>
+                    <a onclick="showSection('caseStudies'); closeMobileMenu()">Case Studies</a>
+                    <a onclick="showSection('about'); closeMobileMenu()">About Us</a>
+                    <a onclick="showSection('contact'); closeMobileMenu()">Contact Us</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="hero">
+                    <h1>Welcome to Infosoft Lads</h1>
+                    <p>Providing innovative IT solutions and professional services for businesses of all sizes.</p>
+                </div>
+                
+                <div class="services">
+                    <h2>Our Services</h2>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <h3>Web Development</h3>
+                            <p>Custom websites and web applications tailored to your business needs.</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Software Solutions</h3>
+                            <p>Comprehensive software development and consulting services.</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>IT Consulting</h3>
+                            <p>Expert advice to help your business leverage technology effectively.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="projects">
+                    <h2>Our Recent Projects</h2>
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <img src="https://placehold.co/400x250/3498db/ffffff?text=E-Commerce+Platform" alt="E-Commerce Platform">
+                            <h3>E-Commerce Platform</h3>
+                            <p>Complete online shopping solution with payment integration and inventory management.</p>
+                        </div>
+                        <div class="project-card">
+                            <img src="https://placehold.co/400x250/e74c3c/ffffff?text=Banking+App" alt="Banking Application">
+                            <h3>Banking Application</h3>
+                            <p>Secure mobile banking solution with real-time transactions and account management.</p>
+                        </div>
+                        <div class="project-card">
+                            <img src="https://placehold.co/400x250/2ecc71/ffffff?text=Healthcare+System" alt="Healthcare Management System">
+                            <h3>Healthcare System</h3>
+                            <p>Patient management system with appointment scheduling and medical records.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section id="services" class="section">
+                <div class="about">
+                    <h2>Our Services</h2>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <h3>Web Development</h3>
+                            <p>Custom websites and web applications tailored to your business needs. We build responsive, scalable, and user-friendly web solutions using the latest technologies.</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Software Solutions</h3>
+                            <p>Comprehensive software development and consulting services. From concept to deployment, we deliver robust applications that solve your business challenges.</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>IT Consulting</h3>
+                            <p>Expert advice to help your business leverage technology effectively. Our consultants provide strategic guidance to optimize your IT infrastructure.</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Cloud Services</h3>
+                            <p>Migration, management, and optimization of cloud infrastructure. We help businesses leverage the power of cloud computing for scalability and efficiency.</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Data Analytics</h3>
+                            <p>Transform your data into actionable insights. Our analytics solutions help you make informed decisions and drive business growth.</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Cybersecurity</h3>
+                            <p>Protect your business from digital threats. We provide comprehensive security solutions to safeguard your data and systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Clients Section -->
+            <section id="clients" class="section">
+                <div class="about">
+                    <h2>Our Valued Clients</h2>
+                    <p>At Infosoft Lads, we've had the privilege of working with diverse organizations across various industries. Our client partnerships are built on trust, quality, and mutual success.</p>
+                    
+                    <h3>Industries We Serve</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <h3>Finance & Banking</h3>
+                            <p>Secure and compliant solutions for financial institutions.</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Healthcare</h3>
+                            <p>Technology solutions that improve patient care and operational efficiency.</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Retail & E-commerce</h3>
+                            <p>Scalable platforms for online and in-store customer experiences.</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Education</h3>
+                            <p>Digital learning platforms and administrative systems.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Client Success Stories</h3>
+                    <p>We take pride in long-term partnerships with our clients. Our approach focuses on understanding their unique challenges and delivering solutions that drive measurable results.</p>
+                    <p>Many of our clients have seen significant improvements in efficiency, cost savings, and competitive advantage after implementing our solutions.</p>
+                </div>
+            </section>
+
+            <!-- Case Studies Section -->
+            <section id="caseStudies" class="section">
+                <div class="about">
+                    <h2>Case Studies</h2>
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <img src="https://placehold.co/400x250/3498db/ffffff?text=Financial+App" alt="Financial Application">
+                            <h3>Financial Institution Digital Transformation</h3>
+                            <p>We helped a regional bank modernize their legacy systems, resulting in 40% faster transaction processing and improved customer satisfaction.</p>
+                        </div>
+                        <div class="project-card">
+                            <img src="https://placehold.co/400x250/e74c3c/ffffff?text=Healthcare+Portal" alt="Healthcare Portal">
+                            <h3>Healthcare Patient Portal</h3>
+                            <p>Developed a comprehensive patient portal for a healthcare network, increasing patient engagement by 60% and reducing administrative costs.</p>
+                        </div>
+                        <div class="project-card">
+                            <img src="https://placehold.co/400x250/2ecc71/ffffff?text=Retail+Platform" alt="Retail Platform">
+                            <h3>Retail E-commerce Platform</h3>
+                            <p>Built a scalable e-commerce solution for a retail chain, leading to 150% increase in online sales and improved inventory management.</p>
+                        </div>
+                        <div class="project-card">
+                            <img src="https://placehold.co/400x250/f39c12/ffffff?text=Logistics+System" alt="Logistics System">
+                            <h3>Supply Chain Optimization</h3>
+                            <p>Implemented an AI-powered logistics system for a manufacturing company, reducing delivery times by 35% and operational costs by 25%.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Us Section -->
+            <section id="about" class="section">
+                <div class="about">
+                    <h2>About Infosoft Lads</h2>
+                    <p>Infosoft Lads is a leading technology company dedicated to providing innovative IT solutions. Founded in 2015, we have been serving clients across various industries with our expertise in web development, software engineering, and IT consulting.</p>
+                    <p>Our team of experienced professionals is committed to delivering high-quality solutions that help businesses grow and succeed in the digital age. We pride ourselves on our customer-centric approach and attention to detail.</p>
+                    <p>At Infosoft Lads, we believe in building long-term relationships with our clients by understanding their unique challenges and providing tailored solutions that drive results.</p>
+                    
+                    <h3>Our Mission</h3>
+                    <p>To empower businesses with cutting-edge technology solutions that enhance efficiency, productivity, and competitiveness in today's digital landscape.</p>
+                    
+                    <h3>Our Values</h3>
+                    <p>Integrity, Innovation, Excellence, and Customer Satisfaction are the core values that guide our work.</p>
+                </div>
+            </section>
+
+            <!-- Contact Us Section -->
+            <section id="contact" class="section">
+                <div class="contact">
+                    <h2>Contact Us</h2>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <h3>Address</h3>
+                            <p>123 Business Avenue<br>
+                            Tech Park, Suite 500<br>
+                            San Francisco, CA 94105</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Phone</h3>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Email</h3>
+                            <p>info@infosoftlads.com</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Send us a Message</h3>
+                    <form class="contact-form" id="contactForm">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                        <input type="email" id="email" placeholder="Your Email" required>
+                        <input type="text" id="subject" placeholder="Subject">
+                        <textarea id="message" placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Infosoft Lads</h3>
+                    <p>Providing innovative IT solutions since 2015.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a onclick="showSection('home')" style="color: #bbb; cursor: pointer;">Home</a></p>
+                    <p><a onclick="showSection('services')" style="color: #bbb; cursor: pointer;">Our Services</a></p>
+                    <p><a onclick="showSection('clients')" style="color: #bbb; cursor: pointer;">Our Clients</a></p>
+                    <p><a onclick="showSection('caseStudies')" style="color: #bbb; cursor: pointer;">Case Studies</a></p>
+                    <p><a onclick="showSection('about')" style="color: #bbb; cursor: pointer;">About Us</a></p>
+                    <p><a onclick="showSection('contact')" style="color: #bbb; cursor: pointer;">Contact Us</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>123 Business Avenue</p>
+                    <p>San Francisco, CA 94105</p>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-media">
+                        <a class="social-icon">in</a> <!-- LinkedIn -->
+                        <a class="social-icon">f</a> <!-- Facebook -->
+                        <a class="social-icon">t</a> <!-- Twitter/X -->
+                        <a class="social-icon">ig</a> <!-- Instagram -->
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Infosoft Lads. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Function to show the selected section and hide others
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the selected section
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+            
+            // Close mobile menu after selection
+            closeMobileMenu();
+        }
+        
+        // Function to toggle mobile menu
+        function toggleMobileMenu() {
+            const checkbox = document.getElementById('hamburger-checkbox');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (checkbox.checked) {
+                navLinks.classList.add('active');
+            } else {
+                navLinks.classList.remove('active');
+            }
+        }
+        
+        // Listen for checkbox changes
+        document.getElementById('hamburger-checkbox').addEventListener('change', function() {
+            const navLinks = document.getElementById('navLinks');
+            if (this.checked) {
+                navLinks.classList.add('active');
+            } else {
+                navLinks.classList.remove('active');
+            }
+        });
+        
+        // Function to close mobile menu
+        function closeMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+            
+            // Also uncheck the hamburger checkbox
+            document.getElementById('hamburger-checkbox').checked = false;
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.querySelector('.hamburger');
+            
+            if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                closeMobileMenu();
+            }
+        });
+
+        // Form submission handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Create user data object
+            const userData = {
+                name: name,
+                email: email,
+                subject: subject,
+                message: message,
+                formType: 'contact',
+                timestamp: new Date().toISOString()
+            };
+            
+            // For now, simulate the backend with local storage
+            userData.id = Date.now();
+            localStorage.setItem(`user_${userData.id}`, JSON.stringify(userData));
+            
+            alert(`Thank you ${name}! Your message has been received. We'll contact you at ${email} soon.`);
+            
+            // Reset the form
+            this.reset();
+        });
+
+        // Add click event to social icons for demonstration
+        document.querySelectorAll('.social-icon').forEach(icon => {
+            icon.addEventListener('click', function() {
+                alert('Social media link clicked! In a real implementation, this would link to the respective social media page.');
+            });
+        });
+    </script>
+</body>
+</html>
